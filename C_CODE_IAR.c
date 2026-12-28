@@ -1,10 +1,10 @@
 #include <msp430.h>
 
 #define MAX_SEND_LENGTH     3  // 3 characters or 3 digits to send over WiFi
-#define BASE_URL_LDR            "GET /update?key=LNCH1PPNN4H39CJ7&field3="  // Used in WiFiSendMessage_LDR Function to send the Data of LDR to field 3 in ThingSpeak Channel
-#define BASE_URL_TMP            "GET /update?key=LNCH1PPNN4H39CJ7&field1="  // Used in WiFiSendMessage_TMP Function to send the Data of TMP to field 1 in ThingSpeak Channel
-#define WIFI_NETWORK_SSID	"iPhone" // Network SSID
-#define WIFI_NETWORK_PASS	"Hammam20181" // Network Password
+#define BASE_URL_LDR            "GET /update?key=YOUR_THINGSPEAK_WRITE_KEY&field3="  // Used in WiFiSendMessage_LDR Function to send the Data of LDR to field 3 in ThingSpeak Channel
+#define BASE_URL_TMP            "GET /update?key=YOUR_THINGSPEAK_WRITE_KEY&field1="  // Used in WiFiSendMessage_TMP Function to send the Data of TMP to field 1 in ThingSpeak Channel
+#define WIFI_NETWORK_SSID	"YOUR_WIFI_NAME" // Network SSID
+#define WIFI_NETWORK_PASS	"YOUR_WIFI_PASSWORD" // Network Password
 #define ENABLE_CONFIG_WIFI	1 	// Enable if you want to program the ESP8266 to connect to a new WiFi network
 // Network configuration on ESP8266 only needs to run once. The ESP8266 keeps memory and will automatically connect to programmed networks
 // Only enable if connecting to a new network or updating network settings // Disable after use													
@@ -23,7 +23,7 @@ void WifiConfigureNetwork(void); // Wifi Network Configuration
 void WiFiSendMessage_LDR(int data); // Send LDR data
 void WiFiSendMessage_TMP(int data); // Send TMP data
 void WiFiSendLength(int data); // Send the Length of the HTTP Request -- Defult 50 digit
-void WiFiSendTCP // Send TCP Request
+void WiFiSendTCP(void); // Send TCP Request
 char singleDigitToChar(unsigned int digit); // Converts Single to chart to be sent by the Function putc(); 
 // Integers
 int LDR_Result ; 
